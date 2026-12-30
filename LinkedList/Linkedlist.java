@@ -16,6 +16,7 @@ public class Linkedlist {
     public static Node tail;
     public static int size;
 
+    // ADD at the first
     public void addFirst(int data){
         //Step 1 
         Node newNode= new Node(data);
@@ -82,7 +83,46 @@ public class Linkedlist {
         return val;
     }
 
+    public int removeLast(){
+        if(size==0){
+            System.out.println("LL is emty");
+            return Integer.MIN_VALUE;
+        }else if(size==1){
+            int val =head.data;
+            head=tail=null;
+            size=0;
+            return val;
+        }
+        Node prev= head;
+        for(int i =0; i<size-2;i++){
+            prev=prev.next;
+        }
 
+        int val = prev.next.data; //tail ka data
+        prev.next=null;
+        tail=prev;
+        size--;
+        return val;
+
+    }
+
+    public int helper(Node head,int key){
+        if(head==null){
+            return-1;
+
+        }
+        if(head.data==key){
+            return 0;
+        }
+        int idx= helper(head.next, key);
+        if(idx==-1){
+            return-1;
+        }
+        return idx+1;
+    }
+    public int recsearch(int key){
+        return helper(head, key); 
+    }
     
     public void print(){
         if ( head==null){
@@ -97,6 +137,50 @@ public class Linkedlist {
         System.out.println("null");
     }
 
+
+    public void reverse(){
+        Node prev = null;
+        Node curr = tail= head ;
+        Node next;
+
+        while(curr!= null){
+            next=curr.next;
+            curr.next=prev;
+            prev=curr;
+            curr = next;
+        }
+        head = prev;
+
+    }
+
+
+    public void deleteNthNodefromEnd(int n){
+        int sz = 0;
+        Node temp=head;
+        while (temp!=null) {
+            temp=temp.next;
+            sz++;            
+        }
+        if(n == sz){
+            head=head.next;
+            return;
+        }
+
+        int i =1;
+        int itofind=sz-n;
+        Node prev=head;
+        while (i<itofind) {
+            prev=prev.next;
+            i++;
+        }
+        prev.next=prev.next.next;
+        return ;
+
+    }
+
+
+
+
     public static void main(String[] args) {
         Linkedlist ll= new Linkedlist();
         ll.print();
@@ -110,6 +194,15 @@ public class Linkedlist {
         ll.print();
         ll.add(2,9);
         ll.print();
+        
+        ll.removeLast();
+        ll.print();
         System.out.println(size);
+        ll.recsearch(2);
+        ll.recsearch(10);
+
+        ll.reverse();
+        ll.print();
+
     }
 }
